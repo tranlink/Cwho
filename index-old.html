@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C-who — DIT633 Study Tool</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- Resume prompt -->
+  <div id="resume-prompt" class="resume-prompt hidden">
+    <span id="resume-text"></span>
+    <button id="resume-yes">Resume</button>
+    <button id="resume-no">Start fresh</button>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <nav class="sidebar">
+      <div class="logo">C-who</div>
+      <ul>
+        <li><a href="#dashboard" class="nav-link active" data-view="dashboard">Dashboard</a></li>
+        <li><a href="#daily" class="nav-link" data-view="daily">Today's Session</a></li>
+        <li><a href="#flashcards" class="nav-link" data-view="flashcards">Flashcards</a></li>
+        <li><a href="#quiz" class="nav-link" data-view="quiz">Quiz</a></li>
+        <li><a href="#weakness" class="nav-link" data-view="weakness">Focus Areas</a></li>
+        <li><a href="#settings" class="nav-link" data-view="settings">Settings</a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <div id="streak-badge" class="streak-badge">🔥 <span id="streak-count">0</span> day streak</div>
+      </div>
+    </nav>
+
+    <!-- Main content -->
+    <main class="content">
+      <div id="view-dashboard" class="view active"></div>
+      <div id="view-daily" class="view"></div>
+      <div id="view-flashcards" class="view"></div>
+      <div id="view-quiz" class="view"></div>
+      <div id="view-weakness" class="view"></div>
+      <div id="view-settings" class="view"></div>
+    </main>
+  </div>
+
+  <!-- Ollama chat bubble -->
+  <div id="chat-bubble" class="chat-bubble" title="Ask AI helper">?</div>
+  <div id="chat-panel" class="chat-panel hidden">
+    <div class="chat-header">
+      <span>AI Helper</span>
+      <span id="ai-status" class="ai-status"></span>
+      <button id="chat-close">✕</button>
+    </div>
+    <div id="chat-messages" class="chat-messages"></div>
+    <div class="chat-input-row">
+      <input id="chat-input" type="text" placeholder="Ask about any DIT633 concept…">
+      <button id="chat-send">Send</button>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/flashcards.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/daily.js"></script>
+  <script src="js/weakness.js"></script>
+  <script src="js/ollama.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
